@@ -1,11 +1,24 @@
-import { AntDesign } from "@expo/vector-icons";
-import { ScrollView, StyleSheet } from "react-native";
-
 import HotelCard from "@/components/HotelCard";
 import { Text, View } from "@/components/Themed";
 import SearchBar from "@/components/searchBar";
+import fetchData from "@/constants/hotelsData";
+import { AntDesign } from "@expo/vector-icons";
+import { useEffect, useState } from "react";
+import { ScrollView, StyleSheet } from "react-native";
+
+import type { Hotel } from "@/constants/hotelsData";
 
 export default function TabOneScreen() {
+  const [dataList, setDataList] = useState<Hotel[]>([]);
+
+  useEffect(() => {
+    async function FetchData() {
+      const data = await fetchData();
+      setDataList(data);
+    }
+    FetchData();
+  }, []);
+
   return (
     <View style={styles.container}>
       <ScrollView>
@@ -17,27 +30,12 @@ export default function TabOneScreen() {
         <ScrollView
           style={styles.scrollList}
           horizontal={true}
-          contentContainerStyle={{ paddingHorizontal: 10 }}
+          contentContainerStyle={{ paddingHorizontal: 10, minHeight: 300 }}
           showsHorizontalScrollIndicator={false}
         >
-          <HotelCard
-            imageUri="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/ce/3c/cc/safi-royal-luxury-towers.jpg"
-            title="Departamento en Monterrey Centro"
-            price="3,752"
-            rating={5}
-          />
-          <HotelCard
-            imageUri="https://img.freepik.com/free-photo/luxury-bedroom-hotel_1150-10836.jpg?semt=ais_hybrid&w=740&q=80"
-            title="Departamento en Monterrey Centro"
-            price="3,752"
-            rating={5}
-          />
-          <HotelCard
-            imageUri="https://img.freepik.com/free-photo/luxury-bedroom-hotel_1150-10836.jpg?semt=ais_hybrid&w=740&q=80"
-            title="Departamento en Monterrey Centro"
-            price="3,752"
-            rating={5}
-          />
+          {dataList.map((hotel, index) => (
+            <HotelCard hotel={hotel} key={index} />
+          ))}
         </ScrollView>
         <Text style={styles.title}>
           Disponibles este fin de semana{" "}
@@ -46,27 +44,12 @@ export default function TabOneScreen() {
         <ScrollView
           style={styles.scrollList}
           horizontal={true}
-          contentContainerStyle={{ paddingHorizontal: 10 }}
+          contentContainerStyle={{ paddingHorizontal: 10, minHeight: 300 }}
           showsHorizontalScrollIndicator={false}
         >
-          <HotelCard
-            imageUri="https://img.freepik.com/free-photo/luxury-bedroom-hotel_1150-10836.jpg?semt=ais_hybrid&w=740&q=80"
-            title="Departamento en Monterrey Centro"
-            price="3,752"
-            rating={5}
-          />
-          <HotelCard
-            imageUri="https://img.freepik.com/free-photo/luxury-bedroom-hotel_1150-10836.jpg?semt=ais_hybrid&w=740&q=80"
-            title="Departamento en Monterrey Centro"
-            price="3,752"
-            rating={5}
-          />
-          <HotelCard
-            imageUri="https://img.freepik.com/free-photo/luxury-bedroom-hotel_1150-10836.jpg?semt=ais_hybrid&w=740&q=80"
-            title="Departamento en Monterrey Centro"
-            price="3,752"
-            rating={5}
-          />
+          {dataList.map((hotel, index) => (
+            <HotelCard hotel={hotel} key={index} />
+          ))}
         </ScrollView>
       </ScrollView>
     </View>

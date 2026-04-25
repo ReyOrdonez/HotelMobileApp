@@ -4,29 +4,32 @@ import { Image, StyleSheet } from "react-native";
 import { Text, View } from "./Themed";
 
 type Props = {
+  hotel: Hotel;
+};
+type Hotel = {
   imageUri: string;
   title: string;
   price: string;
   rating: number;
 };
 
-const ProductCard = ({ imageUri, title, price, rating }: Props) => {
+const HotelCard = ({ hotel }: Props) => {
   return (
     <View style={styles.cardContainer}>
       <Image
-        source={{ uri: imageUri }}
+        source={{ uri: hotel.imageUri }}
         style={styles.image}
         resizeMode="cover"
       />
 
       <View style={styles.infoContainer}>
-        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.title}>{hotel.title}</Text>
 
-        <Text style={styles.price}>${price} por 2 noches</Text>
+        <Text style={styles.price}>${hotel.price} por 2 noches</Text>
 
         <View style={styles.ratingContainer}>
           <AntDesign name="star" size={10} color="#757575" />
-          <Text style={styles.ratingText}>{rating}</Text>
+          <Text style={styles.ratingText}>{hotel.rating}</Text>
         </View>
       </View>
     </View>
@@ -69,4 +72,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ProductCard;
+export default HotelCard;
