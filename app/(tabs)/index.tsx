@@ -1,7 +1,7 @@
 import HotelCard from "@/components/HotelCard";
 import { Text, View } from "@/components/Themed";
 import SearchBar from "@/components/searchBar";
-import fetchData from "@/constants/hotelsData";
+import { fetchData } from "@/constants/hotelsData";
 import { AntDesign } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";

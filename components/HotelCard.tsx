@@ -1,4 +1,5 @@
 import { AntDesign } from "@expo/vector-icons";
+import { Link } from "expo-router";
 import React from "react";
 import { Image, StyleSheet } from "react-native";
 import { Text, View } from "./Themed";
@@ -7,6 +8,7 @@ type Props = {
   hotel: Hotel;
 };
 type Hotel = {
+  id: number;
   imageUri: string;
   title: string;
   price: string;
@@ -16,22 +18,24 @@ type Hotel = {
 const HotelCard = ({ hotel }: Props) => {
   return (
     <View style={styles.cardContainer}>
-      <Image
-        source={{ uri: hotel.imageUri }}
-        style={styles.image}
-        resizeMode="cover"
-      />
+      <Link href={{ pathname: "../(details)/[id]", params: { id: hotel.id } }}>
+        <Image
+          source={{ uri: hotel.imageUri }}
+          style={styles.image}
+          resizeMode="cover"
+        />
 
-      <View style={styles.infoContainer}>
-        <Text style={styles.title}>{hotel.title}</Text>
+        <View style={styles.infoContainer}>
+          <Text style={styles.title}>{hotel.title}</Text>
 
-        <Text style={styles.price}>${hotel.price} por 2 noches</Text>
+          <Text style={styles.price}>${hotel.price} por 2 noches</Text>
 
-        <View style={styles.ratingContainer}>
-          <AntDesign name="star" size={10} color="#757575" />
-          <Text style={styles.ratingText}>{hotel.rating}</Text>
+          <View style={styles.ratingContainer}>
+            <AntDesign name="star" size={10} color="#757575" />
+            <Text style={styles.ratingText}>{hotel.rating}</Text>
+          </View>
         </View>
-      </View>
+      </Link>
     </View>
   );
 };
