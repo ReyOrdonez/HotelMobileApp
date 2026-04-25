@@ -1,6 +1,6 @@
 import { Text, View } from "@/components/Themed";
 import { AntDesign } from "@expo/vector-icons";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Link, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Image, StyleSheet, TouchableOpacity } from "react-native";
 
@@ -28,6 +28,9 @@ export default function HotelInfo() {
         style={styles.backgroundImage}
         resizeMode="cover"
       />
+      <Link style={styles.backLink} href={{ pathname: "/(tabs)" }}>
+        <AntDesign name="left" size={30} color="#000000" />
+      </Link>
       <View style={styles.cardContainer}>
         <Text style={styles.title}>{hotel?.title}</Text>
         <Text style={styles.desc}>{hotel?.desc}</Text>
@@ -158,5 +161,14 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: "#fff",
+  },
+  backLink: {
+    position: "absolute",
+    left: 20,
+    top: 50,
+    zIndex: 10,
+    backgroundColor: "#fff",
+    borderRadius: 100,
+    padding: 5,
   },
 });

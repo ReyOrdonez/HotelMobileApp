@@ -73,7 +73,7 @@ export function fetchData(): Promise<Hotel[]> {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       resolve(data);
-    }, 2000);
+    }, 1);
   });
 }
 
